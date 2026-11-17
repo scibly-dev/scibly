@@ -7,8 +7,6 @@ export const localeCookieOptions = {
   path: "/",
   sameSite: "lax" as const,
   secure: isProduction,
-
-  domain: isProduction ? "scibly.com" : undefined,
 };
 
 type LanguageItem = {

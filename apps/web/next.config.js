@@ -1,10 +1,14 @@
 import createMDX from "@next/mdx";
-import "./src/env.js";
 
 import { getAllowedDevOrigins } from "../../scripts/lan-dev.mjs";
+import { settleSiteUrls } from "../../scripts/site-urls.mjs";
+
+const siteUrls = settleSiteUrls("NEXT_PUBLIC_WEB_URL");
+await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
 const config = {
+  env: siteUrls,
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
     qualities: [75, 85, 90],
@@ -23,13 +27,10 @@ const config = {
   },
   transpilePackages: [
     "@scibly/auth",
-    "@scibly/db",
-    "@scibly/api",
     "@scibly/i18n",
     "@scibly/next-proxy",
     "@scibly/routes",
     "@scibly/ui",
-    "@scibly/email",
     "@scibly/schemas",
     "@scibly/lib",
     "@scibly/observability",

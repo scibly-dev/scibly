@@ -1,6 +1,5 @@
 import type { AnalyticsEnv } from "./types";
 
-import { loadPackageEnv } from "@scibly/lib/internal";
 import { z } from "zod";
 
 import {
@@ -11,26 +10,29 @@ import {
 export const INGEST_PATH = "/ingest";
 
 const observabilityEnvSchema = z.object({
-  NEXT_PUBLIC_POSTHOG_KEY: z.string().min(1),
-  NEXT_PUBLIC_POSTHOG_HOST: z.string().url(),
-  NEXT_PUBLIC_ENV: z.enum(["development", "test", "production"]),
+  // Optional: analytics stays off without a key instead of failing every request.
+  NEXT_PUBLIC_POSTHOG_KEY: z.string().default(""),
+  NEXT_PUBLIC_POSTHOG_HOST: z.string().url().default(DEFAULT_API_HOST),
+  NEXT_PUBLIC_ENV: z
+    .enum(["development", "test", "production"])
+    .default("development"),
   NEXT_PUBLIC_POSTHOG_ENABLED: z.coerce.boolean().default(false),
 });
 
 type ObservabilityEnv = z.infer<typeof observabilityEnvSchema>;
 
 export function loadObservabilityEnv(): ObservabilityEnv {
-  const loaded = loadPackageEnv("@scibly/observability", {
-    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
-    NEXT_PUBLIC_POSTHOG_HOST:
-      process.env.NEXT_PUBLIC_POSTHOG_HOST ?? DEFAULT_API_HOST,
-    NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV ?? "development",
-  });
-
-  return observabilityEnvSchema.parse({
-    ...loaded,
+  const env = observabilityEnvSchema.parse({
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY || undefined,
+    NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST || undefined,
+    NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV || undefined,
     NEXT_PUBLIC_POSTHOG_ENABLED: process.env.NEXT_PUBLIC_POSTHOG_ENABLED,
   });
+  return {
+    ...env,
+    NEXT_PUBLIC_POSTHOG_ENABLED:
+      env.NEXT_PUBLIC_POSTHOG_ENABLED && !!env.NEXT_PUBLIC_POSTHOG_KEY,
+  };
 }
 
 export function getPostHogConfigFromEnv(env: ObservabilityEnv) {

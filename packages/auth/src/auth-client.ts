@@ -9,11 +9,11 @@ import { createAuthClient } from "better-auth/react";
 import { type auth } from "./auth-config";
 
 const env = loadPackageEnv("@scibly/auth", {
-  NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
+  NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
 });
 
 export const authClient = createAuthClient({
-  baseURL: env.NEXT_PUBLIC_BASE_URL,
+  baseURL: env.NEXT_PUBLIC_APP_URL,
   plugins: [
     inferAdditionalFields<typeof auth>(),
     organizationClient(),

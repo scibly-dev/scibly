@@ -22,8 +22,6 @@ import { jwt, mcp, organization } from "better-auth/plugins";
 import { headers } from "next/headers.js";
 
 const env = loadPackageEnv("@scibly/auth", {
-  NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
-  NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
   NEXT_PUBLIC_WEB_URL: process.env.NEXT_PUBLIC_WEB_URL,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
@@ -39,18 +37,9 @@ const getMailDisplayName = (user: UserWithOptionalUsername) =>
   user.username ?? user.name;
 
 export const auth = betterAuth({
-  baseURL: env.NEXT_PUBLIC_BASE_URL,
-  advanced: {
-    crossSubDomainCookies: {
-      enabled: env.NEXT_PUBLIC_ENV === "production",
-      domain: "scibly.com",
-    },
-  },
-  trustedOrigins: [
-    env.NEXT_PUBLIC_BASE_URL,
-    env.NEXT_PUBLIC_WEB_URL,
-    env.NEXT_PUBLIC_APP_URL,
-  ],
+  // Auth lives on the app only; the session cookie never has to cross to web.
+  baseURL: env.NEXT_PUBLIC_APP_URL,
+  trustedOrigins: [env.NEXT_PUBLIC_APP_URL, env.NEXT_PUBLIC_WEB_URL],
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/update-user") return;

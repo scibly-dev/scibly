@@ -1,9 +1,12 @@
-await import("./src/env.js");
-
 import { getAllowedDevOrigins } from "../../scripts/lan-dev.mjs";
+import { settleSiteUrls } from "../../scripts/site-urls.mjs";
+
+const siteUrls = settleSiteUrls("NEXT_PUBLIC_APP_URL");
+await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
 const config = {
+  env: siteUrls,
   cacheComponents: true,
   // Keep one Yjs constructor identity across Turbopack server and SSR chunks.
   serverExternalPackages: [
