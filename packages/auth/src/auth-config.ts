@@ -149,7 +149,13 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    jwt({ jwt: { issuer: env.NEXT_PUBLIC_APP_URL } }),
+    // Nothing reads the `set-auth-jwt` header, and signing it on every
+    // get-session made the whole session 500 whenever the JWKS key could not
+    // be decrypted. MCP still mints its JWTs through `/api/auth/token`.
+    jwt({
+      jwt: { issuer: env.NEXT_PUBLIC_APP_URL },
+      disableSettingJwtHeader: true,
+    }),
     mcp({
       loginPage: routes.app.auth.signIn,
       oidcConfig: {
