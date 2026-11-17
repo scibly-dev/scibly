@@ -33,7 +33,6 @@ const GITHUB_REPO_URL = "https://github.com/scibly-dev/scibly" as const;
 const BASE_AUTH_PATH = "/auth" as const;
 const BASE_PROFILE_PATH = "/profile" as const;
 const BASE_API_PATH = "/api" as const;
-const BASE_PYTHON_BACKEND_PATH = env.NEXT_PUBLIC_PYTHON_BACKEND_BASE_URL;
 
 export const DEMO_INITIAL_MESSAGE_MAX_LENGTH = 1_000;
 
@@ -215,11 +214,6 @@ export const routes = {
       issues: `${GITHUB_REPO_URL}/issues` as const,
       file: (path: string) => `${GITHUB_REPO_URL}/blob/main/${path}` as const,
     },
-  },
-
-  pythonBackend: {
-    root: BASE_PYTHON_BACKEND_PATH,
-    pdfToMarkdown: `${BASE_PYTHON_BACKEND_PATH}/pdf-to-md` as const,
   },
 } as const;
 

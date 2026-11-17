@@ -84,8 +84,7 @@ export const env = createEnv({
     NEXT_PUBLIC_WEB_URL: z.string().url(),
     NEXT_PUBLIC_APP_URL: z.string().url(),
     NEXT_PUBLIC_ENV: z.enum(["development", "test", "production"]),
-    NEXT_PUBLIC_DOCS_URL: z.string().url(),
-    NEXT_PUBLIC_PYTHON_BACKEND_BASE_URL: z.string(),
+    NEXT_PUBLIC_DOCS_URL: z.string().url().optional(),
     NEXT_PUBLIC_COLLAB_WS_URL: z.string(),
     NEXT_PUBLIC_BETA_FLAG: z.coerce.boolean().default(false),
     NEXT_PUBLIC_FREE_ACCESS_FLAG: z.coerce.boolean().default(false),
@@ -137,8 +136,6 @@ export const env = createEnv({
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     NEXT_PUBLIC_DOCS_URL: process.env.NEXT_PUBLIC_DOCS_URL,
-    NEXT_PUBLIC_PYTHON_BACKEND_BASE_URL:
-      process.env.NEXT_PUBLIC_PYTHON_BACKEND_BASE_URL,
 
     NEXT_PUBLIC_COLLAB_WS_URL: process.env.NEXT_PUBLIC_COLLAB_WS_URL,
     NEXT_PUBLIC_BETA_FLAG: process.env.NEXT_PUBLIC_BETA_FLAG,
